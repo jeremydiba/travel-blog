@@ -1,0 +1,46 @@
+---
+layout: default
+title: Home
+---
+
+<div class="home">
+  <h1 class="page-heading">Latest Posts</h1>
+
+  {%- if paginator.posts -%}
+  <ul class="post-list">
+    {%- for post in paginator.posts -%}
+    <li>
+      {%- if post.cover_image -%}
+      <a href="{{ post.url | relative_url }}">
+        <img src="{{ post.cover_image | relative_url }}" alt="{{ post.title | escape }}" class="post-thumb">
+      </a>
+      {%- endif -%}
+      <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <h2>
+        <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </h2>
+      {%- if post.location -%}
+      <p class="post-location">{{ post.location | escape }}</p>
+      {%- endif -%}
+      {%- if post.excerpt -%}
+      <p>{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
+      {%- endif -%}
+    </li>
+    {%- endfor -%}
+  </ul>
+
+  {%- if paginator.total_pages > 1 -%}
+  <nav class="pagination" aria-label="Posts pagination">
+    {%- if paginator.previous_page -%}
+    <a href="{{ paginator.previous_page_path | relative_url }}">&laquo; Newer</a>
+    {%- endif -%}
+    {%- if paginator.next_page -%}
+    <a href="{{ paginator.next_page_path | relative_url }}">Older &raquo;</a>
+    {%- endif -%}
+  </nav>
+  {%- endif -%}
+
+  {%- else -%}
+  <p>No posts yet. Check back soon!</p>
+  {%- endif -%}
+</div>

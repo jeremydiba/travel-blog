@@ -1,0 +1,35 @@
+---
+---
+
+@import "minima";
+@import "gallery";
+@import "map";
+
+// Cover image on posts
+.post-cover {
+  margin: 1.5rem 0;
+
+  img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+}
+
+// Thumbnail on home page post list
+.post-thumb {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.post-location {
+  color: #828282;
+  font-size: 0.9rem;
+  margin-top: -0.5rem;
+}

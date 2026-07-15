@@ -1,0 +1,36 @@
+title: "Jeremy's Travels"
+email: ""
+description: >-
+  Adventures, photographs, and maps from the road.
+url: "https://jerdiba.github.io"
+baseurl: "/travel-blog"
+
+theme: minima
+
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+
+paginate: 10
+paginate_path: "/page:num/"
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+
+minima:
+  skin: classic
+
+collections:
+  pages:
+    output: true
+    permalink: /:path/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - README.md
+  - .gitignore

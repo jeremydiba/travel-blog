@@ -1,0 +1,29 @@
+<section class="gallery" aria-label="Photo gallery">
+  <h2>Photos</h2>
+  <div class="gallery-grid">
+    {%- for image in include.images -%}
+    <figure class="gallery-item">
+      <a href="{{ image.path | relative_url }}"
+         class="lightbox-trigger"
+         data-caption="{{ image.caption | escape }}">
+        <img src="{{ image.path | relative_url }}"
+             alt="{{ image.caption | default: 'Gallery photo' | escape }}"
+             loading="lazy">
+      </a>
+      {%- if image.caption -%}
+      <figcaption>{{ image.caption | escape }}</figcaption>
+      {%- endif -%}
+    </figure>
+    {%- endfor -%}
+  </div>
+</section>
+
+<div id="lightbox-overlay" class="lightbox-overlay" role="dialog" aria-modal="true" hidden>
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <button class="lightbox-prev" aria-label="Previous">&#8249;</button>
+  <button class="lightbox-next" aria-label="Next">&#8250;</button>
+  <figure class="lightbox-figure">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+</div>
